@@ -597,10 +597,9 @@
 /* Define if you have the getcwd function.  */
 #define HAVE_GETCWD 1
 
-#ifndef __LP64__
-/* Define if you have the getdtablesize function.  */
-#define HAVE_GETDTABLESIZE 1
-#endif
+/* bionic no longer declares getdtablesize (LP32 keeps the symbol only for
+   old binaries): use bash's sysconf-based version on every ABI.  */
+/* #undef HAVE_GETDTABLESIZE */
 
 /* Define if you have the getgroups function.  */
 #define HAVE_GETGROUPS 1
